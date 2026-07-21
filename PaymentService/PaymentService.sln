@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentService.Domain", "PaymentService.Domain\PaymentService.Domain.csproj", "{1FEB51F7-0C3C-4351-91D8-6883BD01D186}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentService.Application", "PaymentService.Application\PaymentService.Application.csproj", "{8FB4C5D5-4D5D-4D46-A828-F0FE1E0ECD7C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentService.Infrastructure", "PaymentService.Infrastructure\PaymentService.Infrastructure.csproj", "{398D5C18-D4FC-4E3F-90A8-828E20DAAC9C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentService.Api", "PaymentService.Api\PaymentService.Api.csproj", "{ADE80ADF-2B92-4BAC-85BF-281B8BA758C8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1FEB51F7-0C3C-4351-91D8-6883BD01D186}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1FEB51F7-0C3C-4351-91D8-6883BD01D186}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1FEB51F7-0C3C-4351-91D8-6883BD01D186}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1FEB51F7-0C3C-4351-91D8-6883BD01D186}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8FB4C5D5-4D5D-4D46-A828-F0FE1E0ECD7C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8FB4C5D5-4D5D-4D46-A828-F0FE1E0ECD7C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8FB4C5D5-4D5D-4D46-A828-F0FE1E0ECD7C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8FB4C5D5-4D5D-4D46-A828-F0FE1E0ECD7C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{398D5C18-D4FC-4E3F-90A8-828E20DAAC9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{398D5C18-D4FC-4E3F-90A8-828E20DAAC9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{398D5C18-D4FC-4E3F-90A8-828E20DAAC9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{398D5C18-D4FC-4E3F-90A8-828E20DAAC9C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ADE80ADF-2B92-4BAC-85BF-281B8BA758C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ADE80ADF-2B92-4BAC-85BF-281B8BA758C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ADE80ADF-2B92-4BAC-85BF-281B8BA758C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ADE80ADF-2B92-4BAC-85BF-281B8BA758C8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
