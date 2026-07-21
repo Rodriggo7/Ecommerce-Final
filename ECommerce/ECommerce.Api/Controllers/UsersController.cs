@@ -18,7 +18,6 @@ public class UsersController : ControllerBase
         _mediator = mediator;
     }
 
-    // GET: api/users
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -26,7 +25,6 @@ public class UsersController : ControllerBase
         return Ok(response);
     }
 
-    // GET: api/users/{id}
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById(Guid id)
     {
@@ -38,7 +36,6 @@ public class UsersController : ControllerBase
         return Ok(response);
     }
 
-    // PUT: api/users/{id}
     [HttpPut("{id:guid}")]
     public async Task<IActionResult> Update(Guid id, UpdateUserCommand command)
     {
@@ -49,7 +46,6 @@ public class UsersController : ControllerBase
         return NoContent();
     }
 
-    // DELETE: api/users/{id}
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id)
     {

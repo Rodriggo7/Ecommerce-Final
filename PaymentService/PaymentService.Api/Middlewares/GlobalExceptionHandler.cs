@@ -1,4 +1,3 @@
-// Archivo: Middlewares/GlobalExceptionHandler.cs
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using PaymentService.Domain.Exceptions;
@@ -12,7 +11,6 @@ public class GlobalExceptionHandler : IExceptionHandler
         Exception exception,
         CancellationToken cancellationToken)
     {
-        // Configuramos la respuesta por defecto para errores de Dominio
         var problemDetails = new ProblemDetails
         {
             Instance = httpContext.Request.Path
@@ -27,7 +25,6 @@ public class GlobalExceptionHandler : IExceptionHandler
         }
         else
         {
-            // Para cualquier otro error no contemplado
             httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
             problemDetails.Status = StatusCodes.Status500InternalServerError;
             problemDetails.Title = "Error Interno del Servidor";

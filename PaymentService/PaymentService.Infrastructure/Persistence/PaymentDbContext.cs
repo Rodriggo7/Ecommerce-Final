@@ -1,4 +1,3 @@
-// Archivo: Persistence/PaymentDbContext.cs
 using Microsoft.EntityFrameworkCore;
 using PaymentService.Domain.Entities;
 
@@ -20,8 +19,6 @@ public class PaymentDbContext : DbContext
         {
             entity.HasKey(e => e.Id);
             
-            // Le decimos a EF Core que 'Amount' es un Value Object.
-            // Al quitar HasColumnName, el In-Memory provider deja de quejarse.
             entity.OwnsOne(e => e.Amount);
         });
     }

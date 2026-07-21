@@ -37,7 +37,6 @@ public class OrdersController : ControllerBase
         // Retornamos 201 Created con el ID generado
         return Created($"/api/orders/{orderId}", new { OrderId = orderId });
     }
-    // GET: api/orders/{id}
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById(Guid id)
     {
@@ -58,7 +57,6 @@ public class OrdersController : ControllerBase
 
         return Ok(response);
     }
-    // GET: api/orders
     [HttpGet]
     [Authorize(Roles = "Admin")] // REGLA CRÍTICA: Solo el administrador puede ver las ventas globales
     public async Task<IActionResult> GetAll()

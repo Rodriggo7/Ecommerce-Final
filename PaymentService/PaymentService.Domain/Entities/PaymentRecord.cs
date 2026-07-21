@@ -11,7 +11,6 @@ public class PaymentRecord
     public PaymentStatus Status { get; private set; }
     public DateTime ProcessedAt { get; private set; }
 
-    // Constructor para uso en la lógica
     private PaymentRecord(Guid orderId, Money amount, PaymentStatus status)
     {
         Id = Guid.NewGuid();
@@ -30,7 +29,6 @@ public class PaymentRecord
         return new PaymentRecord(orderId, amount, status);
     }
     
-    // Constructor vacío requerido por EF Core
     protected PaymentRecord()
     {
         Amount = null!;

@@ -16,7 +16,6 @@ public class CreateProductHandler : IRequestHandler<CreateProductCommand, Create
 
     public async Task<CreateProductResponse> Handle(CreateProductCommand request, CancellationToken cancellationToken)
     {
-        // 1. Instanciar la entidad del dominio
         var product = new Product(
             request.Name, 
             request.Description, 

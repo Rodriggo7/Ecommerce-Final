@@ -10,7 +10,6 @@ public class RegisterUserHandler : IRequestHandler<RegisterUserCommand, UserDto>
     private readonly IUserRepository _userRepository;
     private readonly IPasswordHasher _passwordHasher;
 
-    // Inyectamos el repositorio y nuestro servicio de hashing abstracto
     public RegisterUserHandler(IUserRepository userRepository, IPasswordHasher passwordHasher)
     {
         _userRepository = userRepository;
@@ -19,14 +18,12 @@ public class RegisterUserHandler : IRequestHandler<RegisterUserCommand, UserDto>
 
     public async Task<UserDto> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
     {
-        // 1. Validar si el email ya existe
         if (await _userRepository.ExistsByEmailAsync(request.Email, cancellationToken))
             throw new InvalidOperationException("Ya existe un usuario con este correo electrónico.");
 
         // 2. Encriptar la contraseña delegando a la infraestructura
         var hashedPassword = _passwordHasher.Hash(request.Password);
 
-        // 3. Crear entidad de dominio
         var user = new User(request.Email, request.Name, hashedPassword);
 
         // Si el email es el maestro, lo ascendemos a Admin automáticamente
@@ -35,10 +32,8 @@ public class RegisterUserHandler : IRequestHandler<RegisterUserCommand, UserDto>
             user.AssignRole("Admin");
         }
 
-        // 4. Persistir
         await _userRepository.AddAsync(user, cancellationToken);
 
-        // 5. Retornar DTO seguro
         return new UserDto
         {
             Id = user.Id,

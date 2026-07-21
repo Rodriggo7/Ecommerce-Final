@@ -12,13 +12,13 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, Guid>
     private readonly IOrderRepository _orderRepository;
     private readonly IProductRepository _productRepository;
     private readonly IUserRepository _userRepository;
-    private readonly IPaymentService _paymentService; // Nueva dependencia
+    private readonly IPaymentService _paymentService;
 
     public CreateOrderHandler(
         IOrderRepository orderRepository, 
         IProductRepository productRepository, 
         IUserRepository userRepository,
-        IPaymentService paymentService) // Inyectado por DI
+        IPaymentService paymentService)
     {
         _orderRepository = orderRepository;
         _productRepository = productRepository;
@@ -28,11 +28,9 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, Guid>
 
     public async Task<Guid> Handle(CreateOrderCommand request, CancellationToken cancellationToken)
     {
-        // 1. Verificamos usuario
         if (!await _userRepository.ExistsAsync(request.UserId, cancellationToken))
             throw new UserNotFoundException(request.UserId.ToString());
 
-        // 2. Creamos la orden
         var order = new Order(request.UserId);
 
         // 3. Orquestamos ítems
@@ -55,7 +53,6 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, Guid>
         {
             var paymentRequest = new PaymentRequestDto(order.Id, order.Total); 
 
-            // El HttpClient con Polly (configurado en Infraestructura) hace la llamada
             var paymentResponse = await _paymentService.ProcessPaymentAsync(paymentRequest, cancellationToken);
 
             // Cambiamos el estado usando los métodos que agregamos a tu entidad Order
@@ -75,7 +72,6 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, Guid>
             paymentNetworkFailed = true;
         }
 
-        // 5. Persistencia
         await _orderRepository.AddAsync(order, cancellationToken);
 
         // 6. Lanzamos el error solo si falló la red, para que GlobalExceptionHandler avise al cliente

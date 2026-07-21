@@ -1,4 +1,3 @@
-// Archivo: Commands/ProcessPaymentCommand.cs
 using MediatR;
 using PaymentService.Application.DTOs;
 

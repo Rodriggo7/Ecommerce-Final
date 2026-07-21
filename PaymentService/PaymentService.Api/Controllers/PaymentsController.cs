@@ -1,4 +1,3 @@
-// Archivo: Controllers/PaymentsController.cs
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using PaymentService.Application.Commands;
@@ -20,7 +19,6 @@ public class PaymentsController : ControllerBase
     [HttpPost("process")]
     public async Task<ActionResult<PaymentResponseDto>> ProcessPayment([FromBody] PaymentRequestDto request)
     {
-        // Mapeamos el DTO de entrada al Comando
         var command = new ProcessPaymentCommand(request.OrderId, request.Amount);
         
         var response = await _sender.Send(command);

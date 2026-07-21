@@ -19,7 +19,6 @@ public class LoginUserHandler : IRequestHandler<LoginUserCommand, string>
 
     public async Task<string> Handle(LoginUserCommand request, CancellationToken cancellationToken)
     {
-        // 1. Buscar al usuario por correo
         var user = await _userRepository.GetByEmailAsync(request.Email, cancellationToken);
 
         // 2. Si no existe, o si la contraseña no coincide, lanzamos excepción de autenticación
@@ -28,7 +27,6 @@ public class LoginUserHandler : IRequestHandler<LoginUserCommand, string>
             throw new InvalidCredentialException("Credenciales inválidas.");
         }
 
-        // 3. Si todo es correcto, generamos y retornamos el token JWT
         return _jwtProvider.Generate(user);
     }
 }

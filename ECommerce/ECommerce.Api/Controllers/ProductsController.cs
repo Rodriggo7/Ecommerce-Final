@@ -21,7 +21,6 @@ public class ProductsController : ControllerBase
         _mediator = mediator;
     }
 
-    // GET: api/products
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -29,7 +28,6 @@ public class ProductsController : ControllerBase
         return Ok(response); // 200 OK
     }
 
-    // GET: api/products/{id}
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById(Guid id)
     {
@@ -40,7 +38,6 @@ public class ProductsController : ControllerBase
         return Ok(response);
     }
 
-    // POST: api/products
     [HttpPost]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create(CreateProductCommand command)
@@ -49,7 +46,6 @@ public class ProductsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = response.Id }, response); // 201 Created
     }
 
-    // PUT: api/products/{id}
     [HttpPut("{id:guid}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Update(Guid id, UpdateProductCommand command)
@@ -62,7 +58,6 @@ public class ProductsController : ControllerBase
         return NoContent(); // 204 No Content
     }
 
-    // DELETE: api/products/{id}
     [HttpDelete("{id:guid}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(Guid id)
