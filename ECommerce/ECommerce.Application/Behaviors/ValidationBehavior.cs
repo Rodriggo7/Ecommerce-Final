@@ -20,11 +20,13 @@ public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
             
         var context = new ValidationContext<TRequest>(request); 
         
-        // Ejecutar todas las validaciones y recolectar errores
-        var failures = _validators 
-            .Select(v => v.Validate(context)) 
-            .SelectMany(result => result.Errors) 
-            .Where(f => f != null) 
+        // Ejecutar todas las validaciones de forma asíncrona y recolectar errores
+        var validationResults = await Task.WhenAll(
+            _validators.Select(v => v.ValidateAsync(context, cancellationToken)));
+
+        var failures = validationResults
+            .SelectMany(result => result.Errors)
+            .Where(f => f != null)
             .ToList(); 
             
         // Si hay errores, lanzar excepción (que luego atrapará el GlobalExceptionHandler)

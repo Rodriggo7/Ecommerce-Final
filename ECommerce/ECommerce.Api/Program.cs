@@ -51,6 +51,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddAuthorization(); // Habilita [Authorize]
+// Registrar los validadores de FluentValidation de la capa de Aplicación
+builder.Services.AddValidatorsFromAssembly(typeof(ECommerce.Application.Interfaces.IProductRepository).Assembly);
+
 // Registrar MediatR y escanear los Handlers en la capa de Aplicación
 builder.Services.AddMediatR(cfg =>
 {
