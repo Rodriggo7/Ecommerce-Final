@@ -1,8 +1,10 @@
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using PaymentService.Api.Middlewares;
+using PaymentService.Application.Behaviors;
 using PaymentService.Application.Commands;
 using PaymentService.Application.Interfaces;
 using PaymentService.Infrastructure.Persistence;
-using PaymentService.Api.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,11 +17,16 @@ builder.Services.AddDbContext<PaymentDbContext>(options =>
 
 builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
 
-builder.Services.AddMediatR(cfg => 
-    cfg.RegisterServicesFromAssembly(typeof(ProcessPaymentCommand).Assembly));
+builder.Services.AddValidatorsFromAssembly(typeof(ProcessPaymentCommand).Assembly);
+
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.RegisterServicesFromAssembly(typeof(ProcessPaymentCommand).Assembly);
+    cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+});
+
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
-
 
 var app = builder.Build();
 
