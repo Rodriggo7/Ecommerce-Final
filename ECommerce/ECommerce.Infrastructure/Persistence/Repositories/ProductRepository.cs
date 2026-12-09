@@ -38,13 +38,12 @@ public class ProductRepository : IProductRepository
     public async Task AddAsync(Product product, CancellationToken ct = default)
     {
         await _context.Products.AddAsync(product, ct);
-        await _context.SaveChangesAsync(ct);
     }
 
-    public async Task UpdateAsync(Product product, CancellationToken ct = default)
+    public Task UpdateAsync(Product product, CancellationToken ct = default)
     {
         _context.Products.Update(product);
-        await _context.SaveChangesAsync(ct);
+        return Task.CompletedTask;
     }
 
     public async Task DeleteAsync(Guid id, CancellationToken ct = default)
@@ -53,7 +52,6 @@ public class ProductRepository : IProductRepository
         if (product is not null)
         {
             _context.Products.Remove(product);
-            await _context.SaveChangesAsync(ct);
         }
     }
 }

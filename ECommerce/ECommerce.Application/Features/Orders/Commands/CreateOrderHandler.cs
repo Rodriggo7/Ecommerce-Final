@@ -13,17 +13,20 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, Guid>
     private readonly IProductRepository _productRepository;
     private readonly IUserRepository _userRepository;
     private readonly IPaymentService _paymentService;
+    private readonly IUnitOfWork _unitOfWork;
 
     public CreateOrderHandler(
-        IOrderRepository orderRepository, 
-        IProductRepository productRepository, 
+        IOrderRepository orderRepository,
+        IProductRepository productRepository,
         IUserRepository userRepository,
-        IPaymentService paymentService)
+        IPaymentService paymentService,
+        IUnitOfWork unitOfWork)
     {
         _orderRepository = orderRepository;
         _productRepository = productRepository;
         _userRepository = userRepository;
         _paymentService = paymentService;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<Guid> Handle(CreateOrderCommand request, CancellationToken cancellationToken)
@@ -33,7 +36,7 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, Guid>
 
         var order = new Order(request.UserId);
 
-        // 3. Orquestamos ítems
+        // 3. Orquestamos ítems (solo mutación en memoria; el commit ocurre al final)
         foreach (var itemDto in request.Items)
         {
             var product = await _productRepository.GetByIdAsync(itemDto.ProductId, cancellationToken);
@@ -51,21 +54,21 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, Guid>
 
         try
         {
-            var paymentRequest = new PaymentRequestDto(order.Id, order.Total); 
+            var paymentRequest = new PaymentRequestDto(order.Id, order.Total);
 
             var paymentResponse = await _paymentService.ProcessPaymentAsync(paymentRequest, cancellationToken);
 
             // Cambiamos el estado usando los métodos que agregamos a tu entidad Order
             if (paymentResponse.Status == "Approved")
             {
-                order.MarkAsPaid(); 
+                order.MarkAsPaid();
             }
             else
             {
                 order.MarkAsPaymentRejected();
             }
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             // Si el servicio está caído o falla la red, marcamos como fallida
             order.MarkAsPaymentFailed();
@@ -73,6 +76,7 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, Guid>
         }
 
         await _orderRepository.AddAsync(order, cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         // 6. Lanzamos el error solo si falló la red, para que GlobalExceptionHandler avise al cliente
         if (paymentNetworkFailed)

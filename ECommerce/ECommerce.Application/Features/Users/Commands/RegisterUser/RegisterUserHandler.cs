@@ -9,11 +9,16 @@ public class RegisterUserHandler : IRequestHandler<RegisterUserCommand, UserDto>
 {
     private readonly IUserRepository _userRepository;
     private readonly IPasswordHasher _passwordHasher;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public RegisterUserHandler(IUserRepository userRepository, IPasswordHasher passwordHasher)
+    public RegisterUserHandler(
+        IUserRepository userRepository,
+        IPasswordHasher passwordHasher,
+        IUnitOfWork unitOfWork)
     {
         _userRepository = userRepository;
         _passwordHasher = passwordHasher;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<UserDto> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
@@ -33,6 +38,7 @@ public class RegisterUserHandler : IRequestHandler<RegisterUserCommand, UserDto>
         }
 
         await _userRepository.AddAsync(user, cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         return new UserDto
         {

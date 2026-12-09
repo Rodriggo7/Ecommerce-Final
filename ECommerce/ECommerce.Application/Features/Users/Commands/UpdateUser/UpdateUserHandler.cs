@@ -5,10 +5,12 @@ using ECommerce.Application.Interfaces;
 public class UpdateUserHandler : IRequestHandler<UpdateUserCommand>
 {
     private readonly IUserRepository _repository;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public UpdateUserHandler(IUserRepository repository)
+    public UpdateUserHandler(IUserRepository repository, IUnitOfWork unitOfWork)
     {
         _repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task Handle(UpdateUserCommand request, CancellationToken cancellationToken)
@@ -20,5 +22,6 @@ public class UpdateUserHandler : IRequestHandler<UpdateUserCommand>
 
         user.UpdateProfile(request.Name);
         await _repository.UpdateAsync(user, cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
     }
 }

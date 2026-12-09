@@ -26,7 +26,6 @@ public class UserRepository : IUserRepository
     public async Task AddAsync(User user, CancellationToken ct = default)
     {
         await _context.Users.AddAsync(user, ct);
-        await _context.SaveChangesAsync(ct);
     }
     public async Task<User?> GetByIdAsync(Guid id, CancellationToken ct = default)
     {
@@ -42,10 +41,10 @@ public class UserRepository : IUserRepository
         return await _context.Users.AnyAsync(u => u.Id == id, ct);
     }
 
-    public async Task UpdateAsync(User user, CancellationToken ct = default)
+    public Task UpdateAsync(User user, CancellationToken ct = default)
     {
         _context.Users.Update(user);
-        await _context.SaveChangesAsync(ct);
+        return Task.CompletedTask;
     }
 
     public async Task DeleteAsync(Guid id, CancellationToken ct = default)
@@ -54,7 +53,6 @@ public class UserRepository : IUserRepository
         if (user is not null)
         {
             _context.Users.Remove(user);
-            await _context.SaveChangesAsync(ct);
         }
     }
 }
